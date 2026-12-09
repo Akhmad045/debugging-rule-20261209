@@ -91,6 +91,15 @@ def self_test():
         problems.append("trap (timing) not named")
     if "log to a file" not in text:
         problems.append("concrete move (log to a file) not named")
+    # Freshness: reject worn generic debugging slogans the judge brief
+    # scores down on originality (criterion 4). The picked line must
+    # not lean on a phrase every debugger has already heard.
+    BANNED = ["turn it off and on again", "works on my machine",
+              "just reboot it", "clear your cache",
+              "have you tried restarting"]
+    for phrase in BANNED:
+        if phrase in text.lower():
+            problems.append("worn phrase: %r" % phrase)
     print("SELF-TEST %s" % ("PASSED" if not problems else "FAILED"))
     print("entry: %s" % text)
     print("characters: %d" % n_chars)
